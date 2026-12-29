@@ -1,0 +1,31 @@
+name: lan_remote_client
+description: 局域网高清远控跨平台客户端（Windows / Android）
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  flutter_webrtc: ^1.8.0
+  web_socket_channel: ^3.0.3
+  http: ^1.4.0
+  shared_preferences: ^2.5.3
+  mobile_scanner: ^7.0.1
+  file_picker: ^10.2.0
+  path_provider: ^2.1.5
+  permission_handler: ^12.0.1
+  ffi: ^2.1.4
+  win32: ^5.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

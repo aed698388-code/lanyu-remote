@@ -1,0 +1,34 @@
+# Rust
+/host-rust/target/
+**/*.rs.bk
+
+# Flutter / Dart
+client-flutter/.dart_tool/
+client-flutter/.packages
+client-flutter/.flutter-plugins
+client-flutter/.flutter-plugins-dependencies
+client-flutter/.pub-cache/
+client-flutter/.pub/
+client-flutter/build/
+client-flutter/.idea/
+client-flutter/*.iml
+client-flutter/android/.gradle/
+client-flutter/android/local.properties
+client-flutter/android/app/debug/
+client-flutter/android/app/profile/
+client-flutter/android/app/release/
+client-flutter/ios/Flutter/Flutter.framework
+client-flutter/ios/Flutter/Flutter.podspec
+client-flutter/linux/flutter/ephemeral/
+client-flutter/windows/flutter/ephemeral/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local runtime
+*.log
+/tmp-host-files/
