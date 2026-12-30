@@ -9,7 +9,7 @@ use lan_host::server::{serve, AppState, HostConfig};
 use lan_protocol::DEFAULT_PORT;
 
 #[derive(Parser, Debug)]
-#[command(name = "lan-remote-host", about = "局域网高清远控 Windows 主机")]
+#[command(name = "lan-remote-host", about = "岚域远控 Windows 主机")]
 struct Cli {
     /// 监听地址
     #[arg(long, default_value = "0.0.0.0")]

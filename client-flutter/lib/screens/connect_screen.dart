@@ -117,7 +117,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
               padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
               children: [
                 Text(
-                  '局域网高清远控',
+                  '岚域远控',
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.4,
@@ -125,7 +125,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '在同一局域网内连接 Windows 主机，低延迟查看并操控远程桌面。',
+                  '同一局域网，高清高帧率。扫码配对，低延迟观看并操控 Windows 桌面。',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: Colors.white70,
                       ),

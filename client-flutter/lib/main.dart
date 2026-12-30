@@ -17,7 +17,7 @@ class LanRemoteApp extends StatelessWidget {
       brightness: Brightness.dark,
     );
     return MaterialApp(
-      title: '局域网高清远控',
+      title: '岚域远控',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: scheme,

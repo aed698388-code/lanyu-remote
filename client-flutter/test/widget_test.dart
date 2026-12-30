@@ -10,7 +10,7 @@ void main() {
     await tester.pumpWidget(const LanRemoteApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('局域网高清远控'), findsOneWidget);
+    expect(find.text('岚域远控'), findsOneWidget);
     expect(find.text('主机局域网 IP'), findsOneWidget);
     expect(find.text('配对 PIN'), findsOneWidget);
     expect(find.text('连接主机'), findsOneWidget);

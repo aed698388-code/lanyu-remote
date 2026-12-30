@@ -32,7 +32,7 @@ pub fn print_banner(
     let uri = pairing_uri(&primary, port, pin);
     println!();
     println!("============================================================");
-    println!("  局域网高清远控  ·  Windows Host");
+    println!("  岚域远控  ·  Windows Host");
     println!("============================================================");
     println!("  主机名称 : {host_name}");
     println!("  采集方式 : {capture}");

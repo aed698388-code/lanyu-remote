@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>局域网远控</string>
+	<string>岚域远控</string>
 	<key>NSCameraUsageDescription</key>
 	<string>扫描主机配对二维码需要使用相机。</string>
 	<key>NSLocalNetworkUsageDescription</key>
