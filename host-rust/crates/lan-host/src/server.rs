@@ -4,7 +4,7 @@ use std::sync::Arc;
 
 use axum::body::Body;
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
-use axum::extract::{DefaultBodyLimit, Multipart, Path, Query, State};
+use axum::extract::{ConnectInfo, DefaultBodyLimit, Multipart, Path, Query, State};
 use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
@@ -128,7 +128,11 @@ pub async fn serve(state: AppState) -> anyhow::Result<()> {
     let addr: SocketAddr = format!("{}:{}", state.cfg.bind, state.cfg.port).parse()?;
     let listener = tokio::net::TcpListener::bind(addr).await?;
     tracing::info!("signaling listening on {addr}");
-    axum::serve(listener, router(state)).await?;
+    axum::serve(
+        listener,
+        router(state).into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .await?;
     Ok(())
 }
 
@@ -158,14 +162,25 @@ struct QrQuery {
     ip: Option<String>,
 }
 
-async fn qr_payload(State(state): State<AppState>, Query(q): Query<QrQuery>) -> impl IntoResponse {
+/// The pairing URI embeds the plaintext PIN, so it must never be served to
+/// the LAN: anyone who can read it can pair and take over the desktop.
+/// Only the host machine itself (loopback) may fetch it, e.g. to render the
+/// QR code on the host's own screen.
+async fn qr_payload(
+    State(state): State<AppState>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    Query(q): Query<QrQuery>,
+) -> Result<String, StatusCode> {
+    if !peer.ip().is_loopback() {
+        return Err(StatusCode::FORBIDDEN);
+    }
     let ip = q.ip.unwrap_or_else(|| {
         lan_ipv4s()
             .into_iter()
             .next()
             .unwrap_or_else(|| "127.0.0.1".into())
     });
-    pairing_uri(&ip, state.cfg.port, state.pairing.pin())
+    Ok(pairing_uri(&ip, state.cfg.port, state.pairing.pin()))
 }
 
 async fn pair(
