@@ -1,3 +1,4 @@
+use std::net::IpAddr;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -26,11 +27,16 @@ use webrtc::track::track_local::TrackLocal;
 use crate::capture::create_capturer;
 use crate::clipboard::{create_clipboard, ClipboardContent};
 use crate::encode::{create_encoder, Codec, EncoderConfig};
+use crate::pairing::PinCheck;
 use crate::server::AppState;
 
 pub use crate::server::SessionHub;
 
-pub async fn run_session(mut socket: WebSocket, state: AppState) -> anyhow::Result<()> {
+pub async fn run_session(
+    mut socket: WebSocket,
+    state: AppState,
+    peer_ip: IpAddr,
+) -> anyhow::Result<()> {
     let hello = wait_hello(&mut socket).await?;
     let (pin, token, client_id, client_name, platform) = match hello {
         SignalMessage::Hello {
@@ -69,7 +75,10 @@ pub async fn run_session(mut socket: WebSocket, state: AppState) -> anyhow::Resu
         .as_deref()
         .map(|t| state.pairing.validate_token(t))
         .unwrap_or(false)
-        || state.pairing.verify_pin(&pin);
+        || matches!(
+            state.pairing.verify_pin_from(peer_ip, &pin),
+            PinCheck::Ok
+        );
     if !authed {
         send_signal(
             &mut socket,

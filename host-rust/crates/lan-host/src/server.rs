@@ -22,7 +22,7 @@ use crate::encode::{create_encoder, Codec, EncoderConfig};
 use crate::files::FileStore;
 use crate::input::create_injector;
 use crate::net::lan_ipv4s;
-use crate::pairing::PairingState;
+use crate::pairing::{PairingState, PinCheck};
 use crate::qr::pairing_uri;
 use crate::session::run_session;
 
@@ -185,10 +185,13 @@ async fn qr_payload(
 
 async fn pair(
     State(state): State<AppState>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
     Json(req): Json<PairRequest>,
 ) -> Result<Json<PairResponse>, StatusCode> {
-    if !state.pairing.verify_pin(&req.pin) {
-        return Err(StatusCode::UNAUTHORIZED);
+    match state.pairing.verify_pin_from(peer.ip(), &req.pin) {
+        PinCheck::Ok => {}
+        PinCheck::Wrong => return Err(StatusCode::UNAUTHORIZED),
+        PinCheck::LockedOut => return Err(StatusCode::TOO_MANY_REQUESTS),
     }
     let client_id = req
         .client_id
@@ -294,12 +297,16 @@ async fn upload_file(
     Err(StatusCode::BAD_REQUEST)
 }
 
-async fn ws_upgrade(ws: WebSocketUpgrade, State(state): State<AppState>) -> impl IntoResponse {
+async fn ws_upgrade(
+    ws: WebSocketUpgrade,
+    State(state): State<AppState>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+) -> impl IntoResponse {
     ws.on_upgrade(move |socket| handle_socket(socket, state))
 }
 
 async fn handle_socket(socket: WebSocket, state: AppState) {
-    if let Err(err) = run_session(socket, state).await {
+    if let Err(err) = run_session(socket, state, peer.ip()).await {
         tracing::warn!("session ended: {err:#}");
     }
 }
